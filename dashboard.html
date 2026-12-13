@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>מזהה החבילות שלי</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">AliExpress × Google Messages</p>
+        <h1>מזהה החבילות שלי</h1>
+        <p class="subtitle">איזה מוצר מחכה בכל חבילה — בלי ענן ובלי לקרוא שיחות שאינן משלוחים.</p>
+      </div>
+      <button id="syncButton" class="primary">סנכרון עכשיו</button>
+    </header>
+
+    <section class="status-card" aria-live="polite">
+      <div>
+        <span class="dot" id="statusDot"></span>
+        <strong id="statusText">טרם בוצע סנכרון</strong>
+      </div>
+      <small id="lastSync"></small>
+      <p id="errorText" class="error" hidden></p>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section>
+      <div class="section-title">
+        <h2>חבילות וההתאמות שלהן</h2>
+        <div class="quick-links">
+          <button class="link-button" data-url="https://www.aliexpress.com/p/order/index.html">AliExpress</button>
+          <button class="link-button" data-url="https://messages.google.com/web/conversations">Google Messages</button>
+        </div>
+      </div>
+      <div id="shipments" class="cards"></div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>הזמנות שמחכות למספר מעקב</h2>
+      </div>
+      <div id="unresolved" class="cards compact"></div>
+    </section>
+
+    <footer>
+      המידע נשמר רק ב־Chrome במחשב הזה. הכלי אינו שולח הודעות ואינו פותח את הקישורים שב־SMS.
+    </footer>
+  </main>
+  <script src="core.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

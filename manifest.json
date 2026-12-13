@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "מזהה החבילות שלי",
+  "version": "0.2.0",
+  "description": "מתאים בין הזמנות AliExpress להודעות משלוחים ב-Google Messages, באופן מקומי.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwI7Y2AAcFXLyOTUGkzYlrmdHT4zLdfklEOh/zhAQOMmvECIQoiN1RQmB0XYQ7zp6iVjPnhDKmfvScxEEIl5ZAIK+6Mj9GK/xSVlL+g57RFjFHkG7OgTDePcrhWDXSvr2EVdV76B4YU3/18aD4KzTZGJeK4UDDEIaJMZKOO94fIiP0z880fKLZ+t9oo9DedusmoM1o76QQwFcyip7Ps22qmHwarUNWcNi7CZ0SuOBCvpYdpmTb5M0OPbGv/y/853l1yQfaqtgimxMkYgva2bsUH0zAaxTAy1N9q4e2yvUWjgYjdnPxIfoB8yescL+KtUTMOV0OJue9RWkotIa8gtqawIDAQAB",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.aliexpress.com/*",
+    "https://he.aliexpress.com/*",
+    "https://messages.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "מזהה החבילות שלי"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.aliexpress.com/*",
+        "https://he.aliexpress.com/*",
+        "https://messages.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
